@@ -1,0 +1,22 @@
+{
+    "queryset": {
+        "version": "1.0.0",
+        "dataSources": [
+            {
+                "id": "b3fc9c27-e2b4-48a1-a55c-09bfd0a25b20",
+                "clusterUri": "https://trd-azwgznd2u6cyaz3p7w.z9.kusto.fabric.microsoft.com",
+                "type": "Fabric",
+                "databaseItemId": "69de7fbe-707f-41c3-98a3-c9d113473979"
+            }
+        ],
+        "tabs": [
+            {
+                "id": "44f67b43-2ba7-4f8e-bdcd-8420755aa63f",
+                "content": "RawTransactions\n| summarize RawRows = count(), LastArrival = max(ingestion_time())\n\nCleanTransactions\n| summarize CleanRows = count(), FirstEvent = min(EventTime), LastEvent = max(EventTime)\n\nRawTransactions | take 1\n\n\nRawTransactions | summarize RawRows = count(), WithPayload = countif(isnotnull(Payload))\n\nCleanTransactions | summarize CleanRows = count(), UniqueEvents = dcount(EventId), FirstEvent = min(EventTime)\n\nUniqueCleanTransactions | count\n\nAccountBaseline30d | summarize Days = count(), Paid = sum(PaidTotal), Payments = sum(PaymentCount)\n\n\nSELECT COUNT(*) AS CleanRows FROM CleanTransactions;\n\n\n\nlet p = toscalar(UniqueCleanTransactions | top 1 by EventTime desc | project pack_all());\nGetAccountBaseline30d(tostring(p.SenderAccount), tostring(p.PaymentCurrency), todatetime(p.EventTime) + 1s)\n\n\n\nRealtimeDecisions\n| top 10 by DecisionTime desc\n| project EventId, EventTime, Decision, XgbScore\n\nRealtimeDecisions\n| count\n\n\n.show table RealtimeDecisions operations mirroring-statistics\n\n\nRawTransactions\n| summarize TotalRows = count(), LastArrival = max(ingestion_time())\n\n\n\nRealtimeDecisions\n| summarize Rows = count(),\n            LatestDecision = max(DecisionTime),\n            LatestPayment = max(EventTime)\n  by Decision\n\n\nRealtimeDecisions\n| summarize Rows = count(), LatestDecision = max(DecisionTime) by Decision\n\n\n\n\nlet day = datetime(2022-10-23);\nlet scored = RealtimeDecisions\n| where EventTime >= day and EventTime < day + 1d\n| distinct EventId\n| extend HasDecision = 1;\nUniqueCleanTransactions\n| where EventTime >= day and EventTime < day + 1d\n| project EventId\n| join kind=leftouter scored on EventId\n| summarize Silver = count(),\n            Scored = countif(HasDecision == 1),\n            Pending = countif(isnull(HasDecision))\n\n",
+                "title": "Tab",
+                "dataSourceId": "b3fc9c27-e2b4-48a1-a55c-09bfd0a25b20"
+            }
+        ],
+        "querysetType": "Standalone"
+    }
+}

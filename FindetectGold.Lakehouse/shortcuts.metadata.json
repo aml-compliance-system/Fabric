@@ -1,0 +1,14 @@
+[
+    {
+        "name": "RealtimeDecisions",
+        "path": "/Tables/dbo",
+        "target": {
+            "type": "OneLake",
+            "oneLake": {
+                "path": "Tables/RealtimeDecisions",
+                "itemId": "69de7fbe-707f-41c3-98a3-c9d113473979",
+                "workspaceId": "7e08b374-a3b4-4add-b090-18cd47c19b7c"
+            }
+        }
+    }
+]

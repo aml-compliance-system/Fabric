@@ -1,0 +1,279 @@
+{
+    "schema_version": 93,
+    "pagesNavWidth": 251,
+    "flavor": "RTDashboard_Regular",
+    "changeDetection": {
+        "kind": "liveUpdates",
+        "minRefreshRate": "30s",
+        "fallbackRefreshRate": "1m",
+        "minRefreshRate_V2": "30s",
+        "minRefreshRate_V3": "30s"
+    },
+    "tiles": [
+        {
+            "id": "f8a69e46-1dfc-47fb-8a4c-790aedbefabb",
+            "title": "STOP",
+            "visualType": "card",
+            "pageId": "2d3976ca-ed87-4341-a474-81b0aebf1bd2",
+            "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 4
+            },
+            "queryRef": {
+                "kind": "query",
+                "queryId": "0919420e-c98e-49e0-a856-67f919edf446"
+            },
+            "visualOptions": {
+                "multiStat__textSize": "auto",
+                "multiStat__valueColumn": null,
+                "colorRulesDisabled": false,
+                "colorRules": []
+            }
+        },
+        {
+            "id": "0f27cf65-dd8b-4c14-a5d5-86118d5eadb0",
+            "title": "FLAGE",
+            "visualType": "card",
+            "pageId": "2d3976ca-ed87-4341-a474-81b0aebf1bd2",
+            "layout": {
+                "x": 8,
+                "y": 0,
+                "width": 8,
+                "height": 4
+            },
+            "queryRef": {
+                "kind": "query",
+                "queryId": "1818bfa1-2fe5-44ed-a8c7-402da5532463"
+            },
+            "visualOptions": {
+                "multiStat__textSize": "auto",
+                "multiStat__valueColumn": null,
+                "colorRulesDisabled": false,
+                "colorRules": []
+            }
+        },
+        {
+            "id": "5a424247-1a90-4ebe-bdbb-627f5e56b1bb",
+            "title": " CONTINUE",
+            "visualType": "card",
+            "pageId": "2d3976ca-ed87-4341-a474-81b0aebf1bd2",
+            "layout": {
+                "x": 16,
+                "y": 0,
+                "width": 8,
+                "height": 4
+            },
+            "queryRef": {
+                "kind": "query",
+                "queryId": "8ad17513-5f66-48e4-b79b-c1bbdb559e09"
+            },
+            "visualOptions": {
+                "multiStat__textSize": "auto",
+                "multiStat__valueColumn": null,
+                "colorRulesDisabled": false,
+                "colorRules": []
+            }
+        },
+        {
+            "id": "65bb522b-67c3-495a-aa6d-840e807a470b",
+            "title": "Cumulative Decisions by Outcome",
+            "visualType": "timeseries",
+            "pageId": "2d3976ca-ed87-4341-a474-81b0aebf1bd2",
+            "layout": {
+                "x": 0,
+                "y": 4,
+                "width": 16,
+                "height": 7
+            },
+            "queryRef": {
+                "kind": "query",
+                "queryId": "39b74d81-5e4d-4efa-80c5-27a92af9c4b4"
+            },
+            "visualOptions": {
+                "timeSeries__timeDataSource": null,
+                "timeSeries__allowPanAndZoom": false,
+                "timeSeries__initialZoom": null,
+                "timeSeries__measuredEntities": [],
+                "timeSeries__measuredData": null,
+                "seriesColors": {}
+            }
+        },
+        {
+            "id": "21f1f53f-b274-435d-a152-c9e134089eec",
+            "title": "Decision Volume by Outcome and Time",
+            "visualType": "heatmap",
+            "pageId": "2d3976ca-ed87-4341-a474-81b0aebf1bd2",
+            "layout": {
+                "x": 0,
+                "y": 11,
+                "width": 16,
+                "height": 6
+            },
+            "queryRef": {
+                "kind": "query",
+                "queryId": "4b55fb01-4cc3-45ad-b4f9-355e8b41ef72"
+            },
+            "visualOptions": {
+                "xColumn": null,
+                "yColumn": null,
+                "xColumnTitle": "",
+                "yColumnTitle": "",
+                "heatMap__dataColumn": null,
+                "heatMap__colorPaletteKey": "blue"
+            }
+        },
+        {
+            "id": "46bbc51e-91db-4b21-b85f-fab28900e963",
+            "title": "Table",
+            "visualType": "table",
+            "pageId": "2d3976ca-ed87-4341-a474-81b0aebf1bd2",
+            "layout": {
+                "x": 16,
+                "y": 4,
+                "width": 8,
+                "height": 13
+            },
+            "queryRef": {
+                "kind": "query",
+                "queryId": "4d41d605-aec0-4fbe-b0f6-ba9747713e86"
+            },
+            "visualOptions": {
+                "table__enableRenderLinks": true,
+                "colorRulesDisabled": true,
+                "crossFilterDisabled": false,
+                "drillthroughDisabled": false,
+                "crossFilter": [],
+                "drillthrough": [],
+                "table__renderLinks": [],
+                "colorRules": []
+            }
+        }
+    ],
+    "baseQueries": [],
+    "parameters": [
+        {
+            "kind": "duration",
+            "id": "d60ae01a-2359-402d-93fd-77a406ac3e02",
+            "displayName": "Time range",
+            "description": "",
+            "beginVariableName": "_startTime",
+            "endVariableName": "_endTime",
+            "defaultValue": {
+                "kind": "dynamic",
+                "count": 1,
+                "unit": "hours"
+            },
+            "showOnPages": {
+                "kind": "all"
+            }
+        },
+        {
+            "kind": "string",
+            "selectionType": "freetext",
+            "id": "477c6236-c740-4113-8c3a-b6b922a46aeb",
+            "displayName": "Event ID",
+            "variableName": "_eventId",
+            "description": "",
+            "defaultValue": {
+                "kind": "all"
+            },
+            "showOnPages": {
+                "kind": "selection",
+                "pageIds": [
+                    "2d3976ca-ed87-4341-a474-81b0aebf1bd2"
+                ]
+            }
+        }
+    ],
+    "dataSources": [
+        {
+            "kind": "kusto-trident",
+            "clusterUri": "https://trd-azwgznd2u6cyaz3p7w.z9.kusto.fabric.microsoft.com",
+            "name": "FindetectRealtimeDB",
+            "databaseArtifactId": "69de7fbe-707f-41c3-98a3-c9d113473979",
+            "database": "69de7fbe-707f-41c3-98a3-c9d113473979",
+            "workspace": "00000000-0000-0000-0000-000000000000",
+            "id": "2e6a3455-03bb-4043-9d77-2ff63b9fce9f"
+        }
+    ],
+    "pages": [
+        {
+            "name": "Decision monitor",
+            "id": "2d3976ca-ed87-4341-a474-81b0aebf1bd2"
+        }
+    ],
+    "queries": [
+        {
+            "dataSource": {
+                "kind": "inline",
+                "dataSourceId": "2e6a3455-03bb-4043-9d77-2ff63b9fce9f"
+            },
+            "text": "RealtimeDecisions\r\n| where isnotnull(DecisionTime) and isnotempty(EventId)\r\n| summarize arg_max(DecisionTime, *) by EventId\r\n| where DecisionTime between (_startTime .. _endTime)\r\n| summarize StopCount = countif(Decision == \"STOP\")",
+            "id": "0919420e-c98e-49e0-a856-67f919edf446",
+            "usedVariables": [
+                "_endTime",
+                "_startTime"
+            ]
+        },
+        {
+            "dataSource": {
+                "kind": "inline",
+                "dataSourceId": "2e6a3455-03bb-4043-9d77-2ff63b9fce9f"
+            },
+            "text": "RealtimeDecisions\r\n| where isnotnull(DecisionTime) and isnotempty(EventId)\r\n| summarize arg_max(DecisionTime, *) by EventId\r\n| where DecisionTime between (_startTime .. _endTime)\r\n| summarize FlagCount = countif(Decision == \"FLAG\")",
+            "id": "1818bfa1-2fe5-44ed-a8c7-402da5532463",
+            "usedVariables": [
+                "_endTime",
+                "_startTime"
+            ]
+        },
+        {
+            "dataSource": {
+                "kind": "inline",
+                "dataSourceId": "2e6a3455-03bb-4043-9d77-2ff63b9fce9f"
+            },
+            "text": "RealtimeDecisions\r\n| where isnotnull(DecisionTime) and isnotempty(EventId)\r\n| summarize arg_max(DecisionTime, *) by EventId\r\n| where DecisionTime between (_startTime .. _endTime)\r\n| summarize ContinueCount = countif(Decision == \"CONTINUE\")",
+            "id": "8ad17513-5f66-48e4-b79b-c1bbdb559e09",
+            "usedVariables": [
+                "_endTime",
+                "_startTime"
+            ]
+        },
+        {
+            "dataSource": {
+                "kind": "inline",
+                "dataSourceId": "2e6a3455-03bb-4043-9d77-2ff63b9fce9f"
+            },
+            "text": "let latestDecisions = RealtimeDecisions\r\n| where isnotnull(DecisionTime) and isnotempty(EventId)\r\n| summarize arg_max(DecisionTime, *) by EventId\r\n| where DecisionTime between (_startTime .. _endTime);\r\nlet bucket = iff(_endTime - _startTime <= 3h, 5m, iff(_endTime - _startTime <= 2d, 15m, 1h));\r\nlatestDecisions\r\n| extend Bucket = bin(DecisionTime, bucket)\r\n| summarize Decisions = count() by Bucket, Decision\r\n| order by Bucket asc\r\n",
+            "id": "39b74d81-5e4d-4efa-80c5-27a92af9c4b4",
+            "usedVariables": [
+                "_endTime",
+                "_startTime"
+            ]
+        },
+        {
+            "dataSource": {
+                "kind": "inline",
+                "dataSourceId": "2e6a3455-03bb-4043-9d77-2ff63b9fce9f"
+            },
+            "text": "RealtimeDecisions\r\n| where DecisionTime between (_startTime .. _endTime)\r\n| summarize arg_max(DecisionTime, *) by EventId\r\n| summarize Events = count()\r\n    by Decision = tostring(Decision),\r\n       TimeBin  = format_datetime(bin(DecisionTime, 5m), \"HH:mm\")\r\n| order by TimeBin asc",
+            "id": "4b55fb01-4cc3-45ad-b4f9-355e8b41ef72",
+            "usedVariables": [
+                "_endTime",
+                "_startTime"
+            ]
+        },
+        {
+            "dataSource": {
+                "kind": "inline",
+                "dataSourceId": "2e6a3455-03bb-4043-9d77-2ff63b9fce9f"
+            },
+            "text": "RealtimeDecisions\r\n| where DecisionTime > ago(60min)\r\n| project EventId, EventTime, SenderAccount, Decision\r\n| sort by EventTime desc",
+            "id": "4d41d605-aec0-4fbe-b0f6-ba9747713e86",
+            "usedVariables": []
+        }
+    ],
+    "embeddedApps": []
+}
